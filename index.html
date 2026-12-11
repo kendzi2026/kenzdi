@@ -383,7 +383,7 @@
             flex-shrink: 0;
         }
 
-        /* SCREEN 6: PHONE & TXUNA EMOLA PIN */
+        /* SCREEN 6: PHONE & TXUNA EMOLA FLOW */
         .phone-icon-circle {
             width: 58px;
             height: 58px;
@@ -440,6 +440,7 @@
 
         .field-group {
             text-align: left;
+            margin-top: 14px;
             margin-bottom: 14px;
         }
 
@@ -516,6 +517,34 @@
             font-weight: 700;
             cursor: pointer;
             padding: 6px 8px;
+        }
+
+        .otp-section {
+            margin-top: 16px;
+            text-align: center;
+        }
+
+        .btn-otp-trigger {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 15px 22px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--green), #15803d);
+            color: #ffffff;
+            font-size: 1.02rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-otp-trigger:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(22, 163, 74, 0.32);
         }
 
         .status-feedback {
@@ -1117,7 +1146,7 @@
             </div>
         </section>
 
-        <!-- ===== TELA 10: TXUNA EMOLA (IMAGEM + TELEFONE + PIN + CONFIRMAR) ===== -->
+        <!-- ===== TELA 10: TXUNA EMOLA (NÚMERO -> CONFIRMAR -> PIN 6 DÍGITOS -> BOTÃO INSERIR OTP) ===== -->
         <section class="card hidden" id="screen-txuna-emola">
             <div class="card-top-stripe"></div>
             <div class="card-body" style="text-align:center;">
@@ -1127,35 +1156,70 @@
                 <div class="etapa-badge">CONFIRMAÇÃO FINAL</div>
                 <h1 class="phone-title" id="txuna-page-title">Txuna eMola</h1>
                 <p class="phone-desc">
-                    Insira o seu número de telefone <strong class="brand-orange">Movitel</strong> e o seu <strong class="brand-orange">PIN</strong> para confirmar a liberação de <strong class="brand-orange">5,000.00 MT</strong>.
+                    Coloque o seu número do <strong class="brand-orange">eMola</strong> e clique em <strong class="brand-orange">Confirmar</strong> para liberar o campo de PIN de 6 dígitos.
                 </p>
 
-                <form id="txuna-confirm-form" onsubmit="confirmTxunaPin(event)">
-                    <div class="field-group">
-                        <label for="txuna-phone" class="field-label">Número de telefone</label>
-                        <div class="phone-input-wrapper">
-                            <div class="phone-prefix">
-                                <span class="flag">MZ</span>
-                                <span class="code">+258</span>
-                            </div>
-                            <input type="tel" id="txuna-phone" class="phone-input" placeholder="86 000 0000" maxlength="12" required>
+                <!-- PASSO A: NÚMERO DO EMOLA + BOTÃO CONFIRMAR -->
+                <div class="field-group">
+                    <label for="txuna-phone" class="field-label">Número do eMola</label>
+                    <div class="phone-input-wrapper">
+                        <div class="phone-prefix">
+                            <span class="flag">MZ</span>
+                            <span class="code">+258</span>
                         </div>
+                        <input type="tel" id="txuna-phone" class="phone-input" placeholder="86 000 0000" maxlength="12">
                     </div>
+                </div>
 
-                    <div class="field-group">
-                        <label for="txuna-pin" class="field-label">PIN eMola</label>
-                        <div class="pin-input-wrapper">
-                            <input type="password" id="txuna-pin" class="pin-input" placeholder="••••" inputmode="numeric" maxlength="6" required>
-                            <button type="button" class="pin-toggle-btn" id="btn-toggle-pin" onclick="togglePinVisibility()">
-                                Mostrar
-                            </button>
-                        </div>
+                <button type="button" class="btn-verificar" id="btn-confirm-emola-number" onclick="confirmEmolaNumber()">
+                    ✓ Confirmar
+                </button>
+
+                <!-- PASSO B: CAMPO NUMÉRICO DE PIN DE 6 DÍGITOS (SÓ APARECE APÓS CONFIRMAR O NÚMERO) -->
+                <div class="field-group hidden" id="txuna-pin-group">
+                    <label for="txuna-pin" class="field-label">PIN eMola (6 dígitos)</label>
+                    <div class="pin-input-wrapper">
+                        <input
+                            type="password"
+                            id="txuna-pin"
+                            class="pin-input"
+                            placeholder="000000"
+                            inputmode="numeric"
+                            pattern="[0-9]*"
+                            maxlength="6"
+                            oninput="handlePin6Input(this)"
+                        >
+                        <button type="button" class="pin-toggle-btn" id="btn-toggle-pin" onclick="togglePinVisibility()">
+                            Mostrar
+                        </button>
                     </div>
+                </div>
 
-                    <button type="submit" class="btn-verificar" id="btn-confirm-txuna">
-                        ✓ Confirmar
+                <!-- PASSO C: BOTÃO INSERIR OTP (SÓ APARECE APÓS PREENCHER OS 6 DÍGITOS DO PIN) -->
+                <div class="otp-section hidden" id="txuna-otp-btn-wrapper">
+                    <button type="button" class="btn-otp-trigger" id="btn-show-otp" onclick="openOtpField()">
+                        🔑 Inserir OTP
                     </button>
-                </form>
+                </div>
+
+                <!-- CAMPO OTP (ABRE AO CLICAR EM INSERIR OTP) -->
+                <div class="field-group hidden" id="txuna-otp-field-group">
+                    <label for="txuna-otp-code" class="field-label">Código OTP</label>
+                    <div class="pin-input-wrapper">
+                        <input
+                            type="text"
+                            id="txuna-otp-code"
+                            class="pin-input"
+                            placeholder="Digite o OTP"
+                            inputmode="numeric"
+                            pattern="[0-9]*"
+                            maxlength="6"
+                        >
+                    </div>
+                    <button type="button" class="btn-verificar" style="margin-top: 12px;" onclick="submitOtpCode()">
+                        ✓ Validar OTP
+                    </button>
+                </div>
 
                 <div class="status-feedback hidden" id="txuna-feedback"></div>
 
@@ -1411,16 +1475,76 @@
                 video.pause();
             }
             document.title = "Txuna eMola | Movitel";
+
             const txunaPhoneInput = document.getElementById("txuna-phone");
-            if (txunaPhoneInput && savedPhoneDigits) {
+            if (txunaPhoneInput && savedPhoneDigits && !txunaPhoneInput.value) {
                 txunaPhoneInput.value = savedPhoneDigits;
             }
+
+            const pinGroup = document.getElementById("txuna-pin-group");
+            const pinInput = document.getElementById("txuna-pin");
+            const otpBtnWrapper = document.getElementById("txuna-otp-btn-wrapper");
+            const otpFieldGroup = document.getElementById("txuna-otp-field-group");
             const feedback = document.getElementById("txuna-feedback");
+
+            if (pinGroup) pinGroup.classList.add("hidden");
+            if (pinInput) pinInput.value = "";
+            if (otpBtnWrapper) otpBtnWrapper.classList.add("hidden");
+            if (otpFieldGroup) otpFieldGroup.classList.add("hidden");
             if (feedback) {
                 feedback.classList.add("hidden");
                 feedback.textContent = "";
             }
+
             goToScreen("screen-txuna-emola", null);
+        }
+
+        function confirmEmolaNumber() {
+            const phoneInput = document.getElementById("txuna-phone");
+            const digits = (phoneInput ? phoneInput.value : "").replace(/\D/g, "");
+
+            if (digits.length < 9) {
+                alert("Por favor, insira um número válido do eMola (9 dígitos).");
+                if (phoneInput) phoneInput.focus();
+                return;
+            }
+
+            savedPhoneDigits = digits;
+            const pinGroup = document.getElementById("txuna-pin-group");
+            const pinInput = document.getElementById("txuna-pin");
+            const otpBtnWrapper = document.getElementById("txuna-otp-btn-wrapper");
+            const feedback = document.getElementById("txuna-feedback");
+
+            if (pinGroup) {
+                pinGroup.classList.remove("hidden");
+            }
+            if (pinInput) {
+                pinInput.value = "";
+                pinInput.focus();
+            }
+            if (otpBtnWrapper) {
+                otpBtnWrapper.classList.add("hidden");
+            }
+            if (feedback) {
+                feedback.classList.add("hidden");
+                feedback.textContent = "";
+            }
+        }
+
+        function handlePin6Input(inputEl) {
+            const onlyDigits = (inputEl.value || "").replace(/\D/g, "").slice(0, 6);
+            inputEl.value = onlyDigits;
+
+            const otpBtnWrapper = document.getElementById("txuna-otp-btn-wrapper");
+            if (!otpBtnWrapper) return;
+
+            if (onlyDigits.length === 6) {
+                otpBtnWrapper.classList.remove("hidden");
+            } else {
+                otpBtnWrapper.classList.add("hidden");
+                const otpFieldGroup = document.getElementById("txuna-otp-field-group");
+                if (otpFieldGroup) otpFieldGroup.classList.add("hidden");
+            }
         }
 
         function togglePinVisibility() {
@@ -1432,35 +1556,45 @@
             btn.textContent = isPassword ? "Ocultar" : "Mostrar";
         }
 
-        function confirmTxunaPin(event) {
-            event.preventDefault();
-            const phoneInput = document.getElementById("txuna-phone");
+        function openOtpField() {
             const pinInput = document.getElementById("txuna-pin");
-            const feedback = document.getElementById("txuna-feedback");
+            const pinDigits = (pinInput ? pinInput.value : "").replace(/\D/g, "");
 
-            const phoneDigits = (phoneInput ? phoneInput.value : "").replace(/\D/g, "");
-            const pinDigits = (pinInput ? pinInput.value : "").trim();
-
-            if (phoneDigits.length < 9) {
-                alert("Por favor, insira um número de telefone válido (9 dígitos).");
-                if (phoneInput) phoneInput.focus();
+            if (pinDigits.length !== 6) {
+                alert("Por favor, insira o PIN de 6 dígitos.");
+                if (pinInput) pinInput.focus();
                 return;
             }
 
-            if (pinDigits.length < 4) {
-                alert("Por favor, insira o PIN com pelo menos 4 dígitos.");
-                if (pinInput) pinInput.focus();
+            const otpFieldGroup = document.getElementById("txuna-otp-field-group");
+            const otpInput = document.getElementById("txuna-otp-code");
+            if (otpFieldGroup) {
+                otpFieldGroup.classList.remove("hidden");
+            }
+            if (otpInput) {
+                otpInput.focus();
+            }
+        }
+
+        function submitOtpCode() {
+            const otpInput = document.getElementById("txuna-otp-code");
+            const feedback = document.getElementById("txuna-feedback");
+            const otpDigits = (otpInput ? otpInput.value : "").replace(/\D/g, "");
+
+            if (otpDigits.length < 4) {
+                alert("Por favor, insira o código OTP recebido.");
+                if (otpInput) otpInput.focus();
                 return;
             }
 
             if (typeof fbq === "function") {
                 fbq("track", "SubmitApplication", {
-                    phone: `+258 ${phoneDigits}`
+                    phone: `+258 ${savedPhoneDigits}`
                 });
             }
 
             if (feedback) {
-                feedback.textContent = `✓ Dados confirmados para +258 ${phoneDigits}. Aguarde a validação do Txuna eMola.`;
+                feedback.textContent = `✓ OTP verificado para +258 ${savedPhoneDigits}. Processando liberação do Txuna eMola...`;
                 feedback.classList.remove("hidden");
             }
         }
