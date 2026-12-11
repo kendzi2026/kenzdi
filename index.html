@@ -6,10 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Programa Txuna eMola da Movitel - Quiz para ser selecionado.">
     <title>Movitel | e-Mola - Txuna eMola</title>
-    <link rel="stylesheet" href="css/style.css">
 
     <!-- Meta Pixel Code -->
-    <script async="" src="js/fbevents.js"></script>
     <script>
         ! function(f, b, e, v, n, t, s) {
             if (f.fbq) return;
@@ -34,10 +32,785 @@
     </script>
     <noscript>
         <img height="1" width="1" style="display:none"
-        src="https://www.facebook.com/tr?id=1416743903947520&ev=PageView&noscript=1"/>
+            src="https://www.facebook.com/tr?id=1416743903947520&ev=PageView&noscript=1" />
     </noscript>
     <!-- End Meta Pixel Code -->
 
+    <style>
+        :root {
+            --orange: #f07800;
+            --orange-dark: #c96200;
+            --orange-soft: #fff4e8;
+            --bg: #f4f6f9;
+            --card-bg: #ffffff;
+            --text: #1a202c;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --green: #16a34a;
+            --green-soft: #dcfce7;
+            --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.5;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .brand-orange {
+            color: var(--orange);
+        }
+
+        .highlight {
+            color: var(--orange);
+        }
+
+        /* TOP BAR */
+        .topbar {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .topbar-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topbar-logo-img {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-movitel {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--orange);
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 999px;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #dc2626;
+            animation: pulseDot 1.4s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.85); }
+        }
+
+        /* PROGRESS BAR */
+        .progress-wrapper {
+            width: 100%;
+            max-width: 520px;
+            margin: 18px auto 0;
+            padding: 0 16px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .progress-bar-track {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--orange), #ff982b);
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        /* MAIN CONTENT & CARD */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 520px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            animation: fadeInUp 0.28s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-top-stripe {
+            height: 6px;
+            width: 100%;
+            background: linear-gradient(90deg, var(--orange), #ff9f38);
+        }
+
+        .card-body {
+            padding: 28px 24px;
+        }
+
+        /* SCREEN 1: WELCOME */
+        .welcome-logo {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .welcome-logo-img {
+            width: 72px;
+            height: 72px;
+            border-radius: 18px;
+            object-fit: cover;
+            box-shadow: 0 6px 16px rgba(240, 120, 0, 0.2);
+        }
+
+        .congrats-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--orange-soft);
+            color: var(--orange-dark);
+            font-weight: 700;
+            font-size: 0.78rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin: 0 auto 12px;
+        }
+
+        #screen-welcome .card-body {
+            text-align: center;
+        }
+
+        .welcome-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .welcome-desc {
+            color: var(--muted);
+            font-size: 0.98rem;
+            margin-bottom: 24px;
+        }
+
+        .btn-start,
+        .btn-verificar,
+        .btn-receive,
+        .btn-checkout {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 15px 22px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+            color: #ffffff;
+            font-size: 1.02rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(240, 120, 0, 0.28);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-start:hover,
+        .btn-verificar:hover,
+        .btn-receive:hover,
+        .btn-checkout:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(240, 120, 0, 0.35);
+        }
+
+        .security-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 14px;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        /* QUESTIONS */
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .question-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: var(--orange);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .question-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--orange-dark);
+            background: var(--orange-soft);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .question-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            line-height: 1.3;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 14px 16px;
+            background: #f8fafc;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.16s ease;
+        }
+
+        .option-btn:hover {
+            background: var(--orange-soft);
+            border-color: var(--orange);
+            color: var(--orange-dark);
+        }
+
+        .option-letter {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+
+        /* SCREEN 6: PHONE */
+        .phone-icon-circle {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: var(--orange-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin: 0 auto 12px;
+        }
+
+        .etapa-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: var(--orange-dark);
+            background: var(--orange-soft);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .phone-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .phone-desc {
+            font-size: 0.92rem;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .phone-input-wrapper {
+            display: flex;
+            align-items: stretch;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            background: #f8fafc;
+        }
+
+        .phone-input-wrapper:focus-within {
+            border-color: var(--orange);
+            background: #ffffff;
+        }
+
+        .phone-prefix {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0 14px;
+            background: #f1f5f9;
+            border-right: 1px solid var(--border);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .phone-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+            outline: none;
+            width: 100%;
+        }
+
+        /* SCREEN 7: LOADING */
+        .loading-circle {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--orange-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+        }
+
+        .loading-spinner {
+            width: 34px;
+            height: 34px;
+            border: 4px solid #fed7aa;
+            border-top-color: var(--orange);
+            border-radius: 50%;
+            animation: spin 0.85s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .loading-sub {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .loading-steps {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .step-item.completed {
+            background: #f0fdf4;
+            border-color: #bbf7d0;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .step-icon {
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+
+        .step-pending {
+            color: #94a3b8;
+        }
+
+        .step-done {
+            color: var(--green);
+        }
+
+        /* SCREEN 8: APPROVED */
+        .approved-circle {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: var(--green-soft);
+            color: var(--green);
+            font-size: 1.8rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+        }
+
+        .approved-badge {
+            display: inline-block;
+            background: var(--green-soft);
+            color: var(--green);
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .approved-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .approved-sub {
+            font-size: 0.92rem;
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .limit-card {
+            background: linear-gradient(135deg, #fff7ed, #ffedd5);
+            border: 1.5px solid #fdba74;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+
+        .limit-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            color: var(--orange-dark);
+            margin-bottom: 6px;
+        }
+
+        .limit-amount {
+            font-size: 2.1rem;
+            font-weight: 900;
+            color: var(--text);
+            line-height: 1.1;
+        }
+
+        .limit-currency {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--orange-dark);
+        }
+
+        .limit-cents {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .limit-note {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--green);
+            margin-top: 6px;
+        }
+
+        .cta-title {
+            font-weight: 700;
+            font-size: 0.98rem;
+            margin-bottom: 4px;
+        }
+
+        .cta-sub {
+            font-size: 0.86rem;
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        /* SCREEN 9: VSL */
+        .vsl-page {
+            width: 100%;
+            padding: 24px 16px 40px;
+        }
+
+        .vsl-content {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .vsl-header {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .vsl-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 8px;
+        }
+
+        .vsl-sub {
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        .vsl-video-wrapper {
+            position: relative;
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #000000;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .vsl-video-wrapper video {
+            width: 100%;
+            display: block;
+            max-height: 460px;
+            object-fit: cover;
+        }
+
+        .vsl-sound-overlay {
+            position: inset 0;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .vsl-sound-btn {
+            background: rgba(15, 23, 42, 0.88);
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .vsl-cta-box {
+            background: #ffffff;
+            border: 1.5px solid #fdba74;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .vsl-cta-note {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        /* COMMENTS */
+        .comments-section {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .comments-header {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .comments-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .comments-sub {
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        .comments-count {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--muted);
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 14px;
+        }
+
+        .comment-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .comment-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .comment-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.82rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .comment-body {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 10px 14px;
+            flex: 1;
+        }
+
+        .comment-author {
+            font-size: 0.86rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .verified {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 0.65rem;
+            margin-left: 4px;
+        }
+
+        .comment-text {
+            font-size: 0.88rem;
+            color: var(--text);
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 18px 16px;
+            font-size: 0.8rem;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+            background: #ffffff;
+        }
+    </style>
 </head>
 
 <body>
@@ -257,7 +1030,7 @@
                 <div class="approved-circle">✓</div>
                 <div class="approved-badge">● CONTA APROVADA</div>
                 <h2 class="approved-title">Parabéns! 🎉</h2>
-                <p class="approved-sub">Número Aprovado para o <strong class="brand-orange">Txuna eMola</strong></p>
+                <p class="approved-sub" id="approved-phone-sub">Número Aprovado para o <strong class="brand-orange">Txuna eMola</strong></p>
 
                 <div class="limit-card">
                     <p class="limit-label">LIMITE APROVADO PARA RECEBER AGORA</p>
@@ -277,21 +1050,18 @@
 
     </main>
 
-    <!-- ===== TELA 9: VSL (VÍDEO) - FORA DO MAIN NORMAL ===== -->
+    <!-- ===== TELA 9: VSL (VÍDEO) ===== -->
     <div id="screen-vsl" class="vsl-page hidden">
-
         <div class="vsl-content">
             <div class="vsl-header">
                 <h1 class="vsl-title">Assista ao vídeo para <span class="highlight">liberar o seu<br>Txuna</span></h1>
                 <p class="vsl-sub">Veja o vídeo abaixo <strong>até ao fim</strong> para receber <strong class="brand-orange">5,000.00 MT</strong> diretamente no seu eMola.</p>
             </div>
 
-            <!-- Player de vídeo VSL -->
             <div class="vsl-video-wrapper" id="vsl-video-wrapper" onclick="vslUnmute()">
-                <video id="vsl-video" src="media/Movitel_Txuna_eMola_Pesquisa_Remunerada.mp4" playsinline="" autoplay="" muted="" preload="auto">
+                <video id="vsl-video" src="media/Movitel_Txuna_eMola_Pesquisa_Remunerada.mp4" playsinline autoplay muted preload="auto">
                 </video>
 
-                <!-- Overlay de som - clique para ativar -->
                 <div class="vsl-sound-overlay" id="vsl-sound-overlay">
                     <div class="vsl-sound-btn">
                         <span class="sound-icon">🔇</span>
@@ -300,15 +1070,13 @@
                 </div>
             </div>
 
-            <!-- CTA: APARECE AUTOMATICAMENTE NO TEMPO DA VSL (1 MINUTO) -->
-            <div class="vsl-cta-box hidden" id="vsl-cta-box" style="display: none !important;">
+            <div class="vsl-cta-box hidden" id="vsl-cta-box">
                 <a href="https://emola.sintom.site/checkout/a51cec74-34a7-4867-8bd6-4beee44cb74a" class="btn-checkout" id="btn-checkout">
                     ✓ Verificar Conta e Receber o Emprestimo →
                 </a>
                 <p class="vsl-cta-note">🔒 Acesso seguro · Verificação automática Movitel</p>
             </div>
 
-            <!-- COMENTÁRIOS -->
             <div class="comments-section">
                 <div class="comments-header">
                     <h3 class="comments-title">Comentários</h3>
@@ -356,7 +1124,6 @@
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
 
@@ -365,8 +1132,155 @@
         <p>© 2026 Movitel · Programa Txuna eMola · Moçambique</p>
     </footer>
 
-    <script src="js/script.js"></script>
+    <script>
+        const ALL_SCREENS = [
+            "screen-welcome",
+            "screen-q1",
+            "screen-q2",
+            "screen-q3",
+            "screen-q4",
+            "screen-phone",
+            "screen-loading",
+            "screen-approved"
+        ];
 
+        let vslCtaTimeout = null;
+        let vslCtaRevealed = false;
+
+        function updateProgress(questionNum) {
+            const wrapper = document.getElementById("progress-wrapper");
+            const textEl = document.getElementById("progress-text");
+            const percentEl = document.getElementById("progress-percent");
+            const fillEl = document.getElementById("progress-bar-fill");
+
+            if (!questionNum || questionNum < 1 || questionNum > 4) {
+                wrapper.style.display = "none";
+                return;
+            }
+
+            const percent = questionNum * 25;
+            wrapper.style.display = "block";
+            textEl.textContent = `Pergunta ${questionNum} de 4`;
+            percentEl.textContent = `${percent}%`;
+            fillEl.style.width = `${percent}%`;
+        }
+
+        function goToScreen(targetId, questionNum = null) {
+            document.getElementById("screen-vsl").classList.add("hidden");
+            document.getElementById("main-content").classList.remove("hidden");
+
+            ALL_SCREENS.forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.classList.toggle("hidden", id !== targetId);
+                }
+            });
+
+            updateProgress(questionNum);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function startVerification() {
+            const input = document.getElementById("phone-input");
+            const digits = (input ? input.value : "").replace(/\D/g, "");
+
+            if (digits.length < 9) {
+                alert("Por favor, insira um número válido da Movitel (9 dígitos).");
+                if (input) input.focus();
+                return;
+            }
+
+            const phoneFormatted = `+258 ${digits}`;
+            const subEl = document.getElementById("approved-phone-sub");
+            if (subEl) {
+                subEl.innerHTML = `Número <strong class="brand-orange">${phoneFormatted}</strong> aprovado para o <strong class="brand-orange">Txuna eMola</strong>`;
+            }
+
+            if (typeof fbq === "function") {
+                fbq("track", "Lead", { phone: phoneFormatted });
+            }
+
+            // Reseta os passos antes de iniciar
+            for (let i = 1; i <= 4; i++) {
+                const icon = document.getElementById(`step-icon-${i}`);
+                const item = document.getElementById(`step-${i}`);
+                if (icon) {
+                    icon.textContent = "○";
+                    icon.classList.remove("step-done");
+                    icon.classList.add("step-pending");
+                }
+                if (item) item.classList.remove("completed");
+            }
+
+            goToScreen("screen-loading", null);
+
+            const stepDelays = [500, 1400, 2400, 3400];
+            stepDelays.forEach((delay, idx) => {
+                const stepNum = idx + 1;
+                setTimeout(() => {
+                    const icon = document.getElementById(`step-icon-${stepNum}`);
+                    const item = document.getElementById(`step-${stepNum}`);
+                    if (icon) {
+                        icon.textContent = "✓";
+                        icon.classList.remove("step-pending");
+                        icon.classList.add("step-done");
+                    }
+                    if (item) item.classList.add("completed");
+                }, delay);
+            });
+
+            setTimeout(() => {
+                goToScreen("screen-approved", null);
+            }, 4300);
+        }
+
+        function revealVslCta() {
+            if (vslCtaRevealed) return;
+            vslCtaRevealed = true;
+            const ctaBox = document.getElementById("vsl-cta-box");
+            if (ctaBox) {
+                ctaBox.classList.remove("hidden");
+            }
+        }
+
+        function vslUnmute() {
+            const video = document.getElementById("vsl-video");
+            const overlay = document.getElementById("vsl-sound-overlay");
+            if (!video) return;
+            video.muted = false;
+            video.play().catch(() => {});
+            if (overlay) overlay.style.display = "none";
+        }
+
+        function goToVSL() {
+            updateProgress(null);
+            document.getElementById("main-content").classList.add("hidden");
+            const vslScreen = document.getElementById("screen-vsl");
+            vslScreen.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+
+            const video = document.getElementById("vsl-video");
+            if (video) {
+                video.currentTime = 0;
+                video.play().catch(() => {});
+
+                video.addEventListener("timeupdate", () => {
+                    if (video.currentTime >= 60) {
+                        clearTimeout(vslCtaTimeout);
+                        revealVslCta();
+                    }
+                });
+
+                video.addEventListener("ended", () => {
+                    clearTimeout(vslCtaTimeout);
+                    revealVslCta();
+                });
+            }
+
+            clearTimeout(vslCtaTimeout);
+            vslCtaTimeout = setTimeout(revealVslCta, 60000);
+        }
+    </script>
 
 </body>
 
