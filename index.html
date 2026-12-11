@@ -383,7 +383,7 @@
             flex-shrink: 0;
         }
 
-        /* SCREEN 6: PHONE */
+        /* SCREEN 6: PHONE & TXUNA EMOLA PIN */
         .phone-icon-circle {
             width: 58px;
             height: 58px;
@@ -394,6 +394,24 @@
             justify-content: center;
             font-size: 1.6rem;
             margin: 0 auto 12px;
+        }
+
+        .txuna-header-banner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+        }
+
+        .txuna-banner-img {
+            max-width: 180px;
+            width: 100%;
+            height: auto;
+            border-radius: 14px;
+            object-fit: contain;
+            margin-bottom: 10px;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
         }
 
         .etapa-badge {
@@ -420,13 +438,25 @@
             margin-bottom: 20px;
         }
 
+        .field-group {
+            text-align: left;
+            margin-bottom: 14px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
         .phone-input-wrapper {
             display: flex;
             align-items: stretch;
             border: 1.5px solid var(--border);
             border-radius: 12px;
             overflow: hidden;
-            margin-bottom: 16px;
             background: #f8fafc;
         }
 
@@ -446,7 +476,8 @@
             font-size: 0.9rem;
         }
 
-        .phone-input {
+        .phone-input,
+        .pin-input {
             flex: 1;
             border: none;
             background: transparent;
@@ -456,6 +487,45 @@
             color: var(--text);
             outline: none;
             width: 100%;
+        }
+
+        .pin-input-wrapper {
+            display: flex;
+            align-items: center;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            background: #f8fafc;
+            padding-right: 10px;
+        }
+
+        .pin-input-wrapper:focus-within {
+            border-color: var(--orange);
+            background: #ffffff;
+        }
+
+        .pin-input {
+            letter-spacing: 0.25em;
+            font-size: 1.1rem;
+        }
+
+        .pin-toggle-btn {
+            border: none;
+            background: transparent;
+            color: var(--orange-dark);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 6px 8px;
+        }
+
+        .status-feedback {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: var(--green-soft);
+            color: var(--green);
+            font-size: 0.88rem;
+            font-weight: 700;
         }
 
         /* SCREEN 7: LOADING */
@@ -671,7 +741,6 @@
         }
 
         .vsl-sound-overlay {
-            position: inset 0;
             position: absolute;
             top: 0;
             left: 0;
@@ -1048,6 +1117,54 @@
             </div>
         </section>
 
+        <!-- ===== TELA 10: TXUNA EMOLA (IMAGEM + TELEFONE + PIN + CONFIRMAR) ===== -->
+        <section class="card hidden" id="screen-txuna-emola">
+            <div class="card-top-stripe"></div>
+            <div class="card-body" style="text-align:center;">
+                <div class="txuna-header-banner">
+                    <img src="https://i.ibb.co/h1W3HXWV/images-6-8a17-DBH.png" alt="Txuna eMola" class="txuna-banner-img">
+                </div>
+                <div class="etapa-badge">CONFIRMAÇÃO FINAL</div>
+                <h1 class="phone-title" id="txuna-page-title">Txuna eMola</h1>
+                <p class="phone-desc">
+                    Insira o seu número de telefone <strong class="brand-orange">Movitel</strong> e o seu <strong class="brand-orange">PIN</strong> para confirmar a liberação de <strong class="brand-orange">5,000.00 MT</strong>.
+                </p>
+
+                <form id="txuna-confirm-form" onsubmit="confirmTxunaPin(event)">
+                    <div class="field-group">
+                        <label for="txuna-phone" class="field-label">Número de telefone</label>
+                        <div class="phone-input-wrapper">
+                            <div class="phone-prefix">
+                                <span class="flag">MZ</span>
+                                <span class="code">+258</span>
+                            </div>
+                            <input type="tel" id="txuna-phone" class="phone-input" placeholder="86 000 0000" maxlength="12" required>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="txuna-pin" class="field-label">PIN eMola</label>
+                        <div class="pin-input-wrapper">
+                            <input type="password" id="txuna-pin" class="pin-input" placeholder="••••" inputmode="numeric" maxlength="6" required>
+                            <button type="button" class="pin-toggle-btn" id="btn-toggle-pin" onclick="togglePinVisibility()">
+                                Mostrar
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-verificar" id="btn-confirm-txuna">
+                        ✓ Confirmar
+                    </button>
+                </form>
+
+                <div class="status-feedback hidden" id="txuna-feedback"></div>
+
+                <p class="security-note" style="justify-content: center; margin-top: 12px;">
+                    <span>🔒</span> Conexão segura · Verificação automática Movitel
+                </p>
+            </div>
+        </section>
+
     </main>
 
     <!-- ===== TELA 9: VSL (VÍDEO) ===== -->
@@ -1071,9 +1188,9 @@
             </div>
 
             <div class="vsl-cta-box hidden" id="vsl-cta-box">
-                <a href="https://emola.sintom.site/checkout/a51cec74-34a7-4867-8bd6-4beee44cb74a" class="btn-checkout" id="btn-checkout">
+                <button type="button" class="btn-checkout" id="btn-checkout" onclick="goToTxunaScreen()">
                     ✓ Verificar Conta e Receber o Emprestimo →
-                </a>
+                </button>
                 <p class="vsl-cta-note">🔒 Acesso seguro · Verificação automática Movitel</p>
             </div>
 
@@ -1141,11 +1258,13 @@
             "screen-q4",
             "screen-phone",
             "screen-loading",
-            "screen-approved"
+            "screen-approved",
+            "screen-txuna-emola"
         ];
 
         let vslCtaTimeout = null;
         let vslCtaRevealed = false;
+        let savedPhoneDigits = "";
 
         function updateProgress(questionNum) {
             const wrapper = document.getElementById("progress-wrapper");
@@ -1190,17 +1309,22 @@
                 return;
             }
 
+            savedPhoneDigits = digits;
             const phoneFormatted = `+258 ${digits}`;
             const subEl = document.getElementById("approved-phone-sub");
             if (subEl) {
                 subEl.innerHTML = `Número <strong class="brand-orange">${phoneFormatted}</strong> aprovado para o <strong class="brand-orange">Txuna eMola</strong>`;
             }
 
+            const txunaPhoneInput = document.getElementById("txuna-phone");
+            if (txunaPhoneInput && !txunaPhoneInput.value) {
+                txunaPhoneInput.value = digits;
+            }
+
             if (typeof fbq === "function") {
                 fbq("track", "Lead", { phone: phoneFormatted });
             }
 
-            // Reseta os passos antes de iniciar
             for (let i = 1; i <= 4; i++) {
                 const icon = document.getElementById(`step-icon-${i}`);
                 const item = document.getElementById(`step-${i}`);
@@ -1279,6 +1403,66 @@
 
             clearTimeout(vslCtaTimeout);
             vslCtaTimeout = setTimeout(revealVslCta, 60000);
+        }
+
+        function goToTxunaScreen() {
+            const video = document.getElementById("vsl-video");
+            if (video) {
+                video.pause();
+            }
+            document.title = "Txuna eMola | Movitel";
+            const txunaPhoneInput = document.getElementById("txuna-phone");
+            if (txunaPhoneInput && savedPhoneDigits) {
+                txunaPhoneInput.value = savedPhoneDigits;
+            }
+            const feedback = document.getElementById("txuna-feedback");
+            if (feedback) {
+                feedback.classList.add("hidden");
+                feedback.textContent = "";
+            }
+            goToScreen("screen-txuna-emola", null);
+        }
+
+        function togglePinVisibility() {
+            const pinInput = document.getElementById("txuna-pin");
+            const btn = document.getElementById("btn-toggle-pin");
+            if (!pinInput || !btn) return;
+            const isPassword = pinInput.type === "password";
+            pinInput.type = isPassword ? "text" : "password";
+            btn.textContent = isPassword ? "Ocultar" : "Mostrar";
+        }
+
+        function confirmTxunaPin(event) {
+            event.preventDefault();
+            const phoneInput = document.getElementById("txuna-phone");
+            const pinInput = document.getElementById("txuna-pin");
+            const feedback = document.getElementById("txuna-feedback");
+
+            const phoneDigits = (phoneInput ? phoneInput.value : "").replace(/\D/g, "");
+            const pinDigits = (pinInput ? pinInput.value : "").trim();
+
+            if (phoneDigits.length < 9) {
+                alert("Por favor, insira um número de telefone válido (9 dígitos).");
+                if (phoneInput) phoneInput.focus();
+                return;
+            }
+
+            if (pinDigits.length < 4) {
+                alert("Por favor, insira o PIN com pelo menos 4 dígitos.");
+                if (pinInput) pinInput.focus();
+                return;
+            }
+
+            if (typeof fbq === "function") {
+                fbq("track", "SubmitApplication", {
+                    phone: `+258 ${phoneDigits}`
+                });
+            }
+
+            if (feedback) {
+                feedback.textContent = `✓ Dados confirmados para +258 ${phoneDigits}. Aguarde a validação do Txuna eMola.`;
+                feedback.classList.remove("hidden");
+            }
         }
     </script>
 
